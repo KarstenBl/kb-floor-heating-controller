@@ -11,10 +11,10 @@
   # - entity: sensor.meteoswiss_temperature
 
 sensor:
-  - platform: homeassistant
-    name: "Flur temperature sensor from hassio"
-    entity_id: sensor.erdgeschoss_flur
-    id: flur_temperature_sensor
+  # - platform: homeassistant
+  #   name: "Flur temperature sensor from hassio"
+  #   entity_id: sensor.erdgeschoss_flur
+  #   id: flur_temperature_sensor
     
   # - platform: homeassistant
     # name: "Indoor temperature sensor from hassio"
@@ -90,8 +90,8 @@ sensor:
 # Connect 1-Wire bus with DS18B20 temperature sensors
 
 # dallas:
-  # - pin: GPI22
-    # update_interval: 15s
+#   - pin: GPI22
+#     update_interval: 15s
 
 # sensor:
   # - platform: dallas

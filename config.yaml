@@ -17,6 +17,7 @@ substitutions:
   friendly_name: "OG Controller"
   id_prefix: "og_esp32_wroom_" #if you have more than one board, it could be usefull to remane all the "id:heating_controller_xxxx" with a decicaded prefix [not done in sensor_adc.yaml actually]
   revision: "1.123"
+  area: "OG"
     
   #time
   TZ: "Europe/Zurich" #timezone
@@ -27,7 +28,7 @@ substitutions:
   # valve_maintenance_interval: "7days"
   onboot_valve_calibration_delay: "1min"
   
-  dallasaddress_input: "0xb300000084aa6128"
+  dallasaddress_input: "0x739dce2b34646128"
   dallasaddress_output: "0xeb0000008492ad28"
   
   adc_zero_calibration: "-0.075" #typical : -0.075 for esp32 devkit, 0.005 for esp32-c3. + motor eventual specific inpedance
@@ -36,16 +37,16 @@ substitutions:
 web_server:
   port: 80
   version: 3
-  # sorting_groups:
+  sorting_groups:
     # - id: sorting_group_climate
       # name: "Climate"
       # sorting_weight: 1
-    # - id: sorting_group_sensors
-      # name: "Sensors"
-      # sorting_weight: 2
-    # - id: sorting_group_actions
-      # name: "Actions"
-      # sorting_weight: 3
+    - id: sorting_group_sensors
+      name: "Sensors"
+      sorting_weight: 2
+    - id: sorting_group_actions
+      name: "Actions"
+      sorting_weight: 3
     # - id: sorting_group_covers
       # name: "Manual covers"
       # sorting_weight: 40
@@ -201,9 +202,9 @@ packages:
     file: heating_channel_tanh.yaml
     vars:
       channel_number: 1
-      id: flur
-      frendly_name: flur
-      temperature_sensor: flur_temperature_sensor #must match one sensor defined in sensor_temperature.yaml
+      id: bad
+      frendly_name: bad
+      temperature_sensor: ${id_prefix}bad_input_temp #must match one sensor defined in sensor_temperature.yaml
       default_preset: HOME
       preset_1_name: HOME #ECO, AWAY, BOOST, COMFORT, HOME, SLEEP, ACTIVITY
       preset_1_mode: HEAT #OFF, AUTO, HEAT, COOL, HEAT, FAN_ONLY, DRY
