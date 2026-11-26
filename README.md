@@ -30,6 +30,7 @@ esphome compile config.yaml
 esphome run config.yaml
 ```
 
+Eine Anleitung zur Einrichtung des Home-Assistant-Dashboards finden Sie in [`home-assistant/README.md`](home-assistant/README.md).
 
 ## Using ESPNOW for the pump controller
 Add the following to your esp relay config:

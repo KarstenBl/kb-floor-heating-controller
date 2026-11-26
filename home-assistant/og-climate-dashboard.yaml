@@ -1,0 +1,15 @@
+title: Klima OG
+views:
+  - title: OG
+    path: og
+    icon: mdi:shower
+    cards:
+      - type: thermostat
+        entity: climate.og_esp32_wroom_bad
+        name: Badezimmer
+      - type: tile
+        entity: climate.og_esp32_wroom_bad
+        name: Voreinstellung
+        features:
+          - type: climate-preset-modes
+            style: dropdown
