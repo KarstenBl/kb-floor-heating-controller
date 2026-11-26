@@ -88,11 +88,39 @@ sensor:
 
       
 # Connect 1-Wire bus with DS18B20 temperature sensors
-
+# legacy use dallas_temp
 # dallas:
 #   - pin: GPI22
 #     update_interval: 15s
 
+  - platform: dallas_temp
+    setup_priority: -100 #https://github.com/esphome/issues/issues/5983
+    address: ${dallasaddress_input} #if only one device on bus, address is not needed
+    name: OG Bad 
+    unit_of_measurement: "°C"
+    icon: "mdi:thermometer-high"
+    device_class: "temperature"
+    state_class: "measurement"
+    accuracy_decimals: 2
+    update_interval: 60s
+    id: ${id_prefix}bad_input_temp
+    web_server:
+      sorting_group_id: sorting_group_sensors
+
+  - platform: dallas_temp
+    setup_priority: -100 #https://github.com/esphome/issues/issues/5983
+    address: "0x5419f42b34646128" #if only one device on bus, address is not needed
+    name: OG Schlafzimmer 
+    unit_of_measurement: "°C"
+    icon: "mdi:thermometer-high"
+    device_class: "temperature"
+    state_class: "measurement"
+    accuracy_decimals: 2
+    update_interval: 60s
+    id: ${id_prefix}schlafzimmer_input_temp
+    web_server:
+      sorting_group_id: sorting_group_sensors
+      
 # sensor:
   # - platform: dallas
     # address: 0x8b031760522cff28

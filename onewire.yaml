@@ -15,21 +15,7 @@ button: # clic to find onewire devices address (in logs)
     web_server:
       sorting_group_id: sorting_group_actions
     
-sensor:
-  - platform: dallas_temp
-    setup_priority: -100 #https://github.com/esphome/issues/issues/5983
-    address: ${dallasaddress_input} #if only one device on bus, address is not needed
-    name: OG Bad 
-    unit_of_measurement: "°C"
-    icon: "mdi:thermometer-high"
-    device_class: "temperature"
-    state_class: "measurement"
-    accuracy_decimals: 2
-    update_interval: 60s
-    id: ${id_prefix}bad_input_temp
-    web_server:
-      sorting_group_id: sorting_group_sensors
-    
+ #sensor:   
   # - platform: dallas_temp
   #   setup_priority: -100 #https://github.com/esphome/issues/issues/5983
   #   # address: ${dallasaddress_input} #if only one device on bus, address is not needed
